@@ -36,3 +36,17 @@ Plans
 | MVP rate | total_mvps ÷ total_rounds_played × 100 | 17.31% |
 
 **Limitation:** The Steam API provides me with only lifetime totals across all game modes, so the statistics sometimes may appear inflated or inaccurate.
+
+## Milestone 3: Fetching CS2 Data
+
+1. Created a `.env` file that stores the API key, so it is never written in the code or uploaded to GitHub
+2. Used `python-dotenv` to load the key into the main Python file (`src/cs2_tracker.py`)
+3. Sent a request to the Steam Web API with `requests` and isolated the stats from the rest of the data
+4. Created a loop that looks through the stats and uses `if` statements to find each value needed
+5. Stored each value in its own named variable (kills, deaths, damage, rounds, wins, matches, MVPs)
+
+## Milestone 4: Calculating the Averages
+
+1. Calculated K/D, average damage per round, win rate and MVP rate from the stored values
+2. Added detailed comments so the game statistics are clear to anyone reading the code
+3. Checked the results against the expected values from Milestone 2, and all 4 match
