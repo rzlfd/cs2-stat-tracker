@@ -21,3 +21,18 @@ Plans
 - Add JSON caching
 - Document all the steps above while doing them
 
+## Milestone 2: Testing the API
+
+- Tested the API key with my steamID64 and the game ID manually to calculate data beforehand to compare to later
+- Identified which data is useful to me and the final calculations
+- Dropped the idea of Average Assists per Game since there is no data about assists
+- The final 4 stats I decided on are Kill to Death Ratio, Average Damage per Round, Win rate and MVP rate
+
+| Stat | Formula | Expected result |
+| --- | --- | --- |
+| Kill to Death Ratio | total_kills ÷ total_deaths | 1.22 |
+| Average Damage per Round | total_damage_done ÷ total_rounds_played | 152.02 |
+| Win rate | total_matches_won ÷ total_matches_played × 100 | 47.50% |
+| MVP rate | total_mvps ÷ total_rounds_played × 100 | 17.31% |
+
+**Limitation:** The Steam API provides me with only lifetime totals across all game modes, so the statistics sometimes may appear inflated or inaccurate.
