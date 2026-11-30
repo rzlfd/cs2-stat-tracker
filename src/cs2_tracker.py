@@ -36,3 +36,9 @@ for stat in stats:
 	if stat['name'] == 'total_mvps':
 		mvps = stat['value']
 		print(mvps)
+#Calculate all the statistics, Hint if you dont know how these stats are calculated: K/D is Kills/Deaths the higher the better, ADR  -> Average Damager per Round  is calculated by Total Damage/Number of Rounds, Win Rate -> Total_wins/total matches, MVP rate ->  number of MVP rounds/total rounds.
+KD = round(kills/deaths,2)
+ADR = damage//rounds
+WR = round(wins/matches,2)*100
+MVPR = round(mvps/rounds,4)*100
+print(KD, ADR, WR, MVPR)
