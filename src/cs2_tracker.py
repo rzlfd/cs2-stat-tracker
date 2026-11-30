@@ -10,11 +10,15 @@ api_key = os.getenv("STEAM_API_KEY")
 steamID = int(input('Enter your SteamID64 -> '))
 #Create a dictionary with all the parameters for the URL
 api_params = {'appid':'730','key':api_key,'steamid':steamID}
-r = requests.get('https://api.steampowered.com/ISteamUserStats/GetUserStatsForGame/v2/', params=api_params)
-data = r.json()
-#Open the cache file in write mode and store the data from data in it.
-with open("cache.json","w") as f:
-	json.dump(data, f)
+#Check if the cache file already exists, if it does read from its contents and store it in data, if not open the cache file in write mode and store the data from data in it.
+if os.path.exists('cache.json'):
+	with open("cache.json","r") as f:
+		data = json.load(f)
+else:
+	with open("cache.json","w") as f:
+		r = requests.get('https://api.steampowered.com/ISteamUserStats/GetUserStatsForGame/v2/', params=api_params)
+		data = r.json()
+		json.dump(data, f)
 #Takes out only the stats from the provided data
 stats = data['playerstats']['stats']
 #Looks through the stats list to match all the if statements with their values, kills, deaths, damage and etc.
