@@ -42,4 +42,4 @@ KD = round(kills/deaths,2)
 ADR = damage//rounds
 WR = round(wins/matches,2)*100
 MVPR = round(mvps/rounds,4)*100
-print(f"K/D - {KD}, ADR - {ADR}, Win Rate - {WR}, MVP Rate - {MVPR}")
+print(f"K/D - {KD}\nADR - {ADR}\nWin Rate - {WR}%\nMVP Rate - {MVPR}%")

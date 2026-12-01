@@ -50,3 +50,14 @@ Plans
 1. Calculated K/D, average damage per round, win rate and MVP rate from the stored values
 2. Added detailed comments so the game statistics are clear to anyone reading the code
 3. Checked the results against the expected values from Milestone 2, and all 4 match
+
+## Milestone 5: Interface
+
+1. Added the ability to input your own SteamID64, using `input()`
+2. The data is fetched from the Steam Web API with the API key and output in an understandable way
+
+## Milestone 6: JSON Caching
+
+1. If the data isn't in the cache yet, it is fetched from Steam and stored in `cache.json`
+2. Next time, the data is loaded from the cache instead
+3. Caching improves efficiency by not having to request data from Steam every time for the same request
